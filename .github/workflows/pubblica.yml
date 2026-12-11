@@ -1,6 +1,6 @@
 # Ogni volta che carichi o modifichi un file nel repository:
 # 1. crea gli MP3 degli episodi nuovi o cambiati (voce Piper, gratuita)
-# 2. salva gli MP3 nella cartella audio/ del repository
+# 2. salva gli MP3 nella cartella eco-digitale/audio/ del repository
 # 3. pubblica l'app su GitHub Pages
 name: Pubblica l'app
 
@@ -52,13 +52,13 @@ jobs:
           python -m piper_tts.download_voices it_IT-paola-medium it_IT-riccardo-x_low --download-dir voci
 
       - name: Crea gli MP3 mancanti
-        run: python tools/genera_audio.py --voci voci
+        run: python eco-digitale/tools/genera_audio.py --voci voci
 
       - name: Salva gli MP3 nel repository
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add audio
+          git add eco-digitale/audio
           if git diff --cached --quiet; then
             echo "Nessun audio nuovo."
           else
@@ -70,7 +70,8 @@ jobs:
       - name: Prepara i file del sito
         run: |
           mkdir -p _site
-          cp -r index.html app.js sw.js manifest.webmanifest robots.txt domande.json podcast.json icons audio _site/
+          cd eco-digitale
+          cp -r index.html app.js sw.js manifest.webmanifest robots.txt domande.json podcast.json icons audio ../_site/
 
       - name: Configura Pages
         uses: actions/configure-pages@v5
